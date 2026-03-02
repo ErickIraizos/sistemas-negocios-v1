@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Users, Server, DatabaseZap, Clock, ArrowRight } from 'lucide-react';
 import { Card, Button } from '@/components/ui';
-import { useDbStatus } from '@/hooks/use-db';
+import { useDbStatus, useDbStructure } from '@/hooks/use-db';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Link } from 'wouter';
 // Assuming the image alias is set up as requested in notes.
