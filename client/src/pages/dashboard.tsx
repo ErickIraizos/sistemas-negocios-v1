@@ -20,7 +20,12 @@ const mockChartData = [
 
 export function Dashboard() {
   const { data: status } = useDbStatus();
+  const { data: structure } = useDbStructure();
   const isConnected = status?.connected === true;
+  
+  const totalTables = structure?.length || 0;
+  const totalColumns = structure?.reduce((acc, table) => acc + table.columns.length, 0) || 0;
+  const totalSampleRows = structure?.reduce((acc, table) => acc + table.sampleData.length, 0) || 0;
 
   const container = {
     hidden: { opacity: 0 },
@@ -39,14 +44,14 @@ export function Dashboard() {
     <div className="max-w-6xl mx-auto space-y-8 pb-12">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
-          <h1 className="text-4xl font-display font-bold text-gradient mb-2">System Overview</h1>
-          <p className="text-muted-foreground">Monitor your database health and recent activity.</p>
+          <h1 className="text-4xl font-display font-bold text-gradient mb-2">Vista General del Sistema</h1>
+          <p className="text-muted-foreground">Monitorea la salud de tu base de datos y la actividad reciente.</p>
         </motion.div>
         
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
           <Link href="/console">
             <Button className="gap-2">
-              New Query <ArrowRight className="w-4 h-4" />
+              Nueva Consulta <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>
         </motion.div>
@@ -54,10 +59,10 @@ export function Dashboard() {
 
       <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { title: "Status", value: isConnected ? "Online" : "Offline", icon: Server, color: isConnected ? "text-emerald-500" : "text-destructive", bg: isConnected ? "bg-emerald-500/10" : "bg-destructive/10" },
-          { title: "Total Tables", value: "24", icon: DatabaseZap, color: "text-blue-500", bg: "bg-blue-500/10" },
-          { title: "Active Connections", value: "1,204", icon: Users, color: "text-purple-500", bg: "bg-purple-500/10" },
-          { title: "Avg Latency", value: "42ms", icon: Clock, color: "text-amber-500", bg: "bg-amber-500/10" },
+          { title: "Estado", value: isConnected ? "En línea" : "Desconectado", icon: Server, color: isConnected ? "text-emerald-500" : "text-destructive", bg: isConnected ? "bg-emerald-500/10" : "bg-destructive/10" },
+          { title: "Total de Tablas", value: totalTables.toString(), icon: DatabaseZap, color: "text-blue-500", bg: "bg-blue-500/10" },
+          { title: "Total Columnas", value: totalColumns.toString(), icon: Users, color: "text-purple-500", bg: "bg-purple-500/10" },
+          { title: "Muestras de Datos", value: totalSampleRows.toString(), icon: Clock, color: "text-amber-500", bg: "bg-amber-500/10" },
         ].map((stat, i) => (
           <motion.div key={i} variants={item}>
             <Card className="p-6 hover:bg-white/[0.02] transition-colors border-white/5">
@@ -80,7 +85,7 @@ export function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <motion.div variants={item} initial="hidden" animate="show" className="lg:col-span-2">
           <Card className="p-6 h-[400px] flex flex-col">
-            <h3 className="text-lg font-display font-semibold mb-6">Traffic Over Time</h3>
+            <h3 className="text-lg font-display font-semibold mb-6">Tráfico a lo largo del tiempo</h3>
             <div className="flex-1 min-h-0">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={mockChartData}>
@@ -126,8 +131,8 @@ export function Dashboard() {
               }}
             />
             <div className="absolute bottom-0 left-0 p-6 z-20 w-full">
-              <h3 className="text-xl font-display font-bold text-white mb-2 shadow-sm">Target Architecture</h3>
-              <p className="text-sm text-gray-300">Inspired by modern dark mode data interfaces.</p>
+              <h3 className="text-xl font-display font-bold text-white mb-2 shadow-sm">Arquitectura Objetivo</h3>
+              <p className="text-sm text-gray-300">Inspirado en interfaces de datos modernas en modo oscuro.</p>
             </div>
           </Card>
         </motion.div>

@@ -18,9 +18,9 @@ function cn(...inputs: ClassValue[]) {
 
 const NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/structure', label: 'DB Structure', icon: Database },
-  { href: '/console', label: 'SQL Console', icon: TerminalSquare },
-  { href: '/history', label: 'Query History', icon: LineChart },
+  { href: '/structure', label: 'Estructura DB', icon: Database },
+  { href: '/console', label: 'Consola SQL', icon: TerminalSquare },
+  { href: '/history', label: 'Historial', icon: LineChart },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -41,13 +41,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div>
             <h1 className="font-display font-bold text-xl tracking-tight text-white">NeonData</h1>
-            <p className="text-xs text-muted-foreground font-medium">Database Studio</p>
+            <p className="text-xs text-muted-foreground font-medium">Estudio de Base de Datos</p>
           </div>
         </div>
 
         <nav className="flex-1 px-4 py-6 space-y-2 relative">
           <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4 px-3">
-            Menu
+            Menú
           </div>
           {NAV_ITEMS.map((item) => {
             const isActive = location === item.href;
@@ -91,7 +91,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 )}
               </div>
               <span className="font-semibold text-sm">
-                {isLoading ? "Checking..." : isConnected ? "Connected" : "Disconnected"}
+                {isLoading ? "Comprobando..." : isConnected ? "Conectado" : "Desconectado"}
               </span>
             </div>
             <p className="text-xs text-muted-foreground font-mono truncate" title="ep-orange-sun-aiyh4lhb-pooler.c-4.us-east-1.aws.neon.tech">

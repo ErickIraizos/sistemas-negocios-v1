@@ -42,13 +42,13 @@ export function History() {
     <div className="max-w-6xl mx-auto pb-12 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-          <h1 className="text-4xl font-display font-bold text-gradient mb-2">Query History</h1>
-          <p className="text-muted-foreground">Review and analyze your past executions.</p>
+          <h1 className="text-4xl font-display font-bold text-gradient mb-2">Historial de Consultas</h1>
+          <p className="text-muted-foreground">Revisa y analiza tus ejecuciones pasadas.</p>
         </motion.div>
         
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
           <Button variant="danger" onClick={clearHistory} disabled={history.length === 0} className="gap-2">
-            <Trash2 className="w-4 h-4" /> Clear History
+            <Trash2 className="w-4 h-4" /> Limpiar Historial
           </Button>
         </motion.div>
       </div>
@@ -57,7 +57,7 @@ export function History() {
         <>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
             <Card className="p-6 h-[350px]">
-              <h3 className="text-lg font-display font-semibold mb-6">Queries Over Time</h3>
+              <h3 className="text-lg font-display font-semibold mb-6">Consultas a lo largo del tiempo</h3>
               <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData}>
@@ -82,7 +82,7 @@ export function History() {
           </motion.div>
 
           <motion.div variants={container} initial="hidden" animate="show" className="space-y-4">
-            <h3 className="text-xl font-display font-semibold mt-8 mb-4">Execution Log</h3>
+            <h3 className="text-xl font-display font-semibold mt-8 mb-4">Registro de Ejecución</h3>
             {history.map((item, idx) => (
               <motion.div key={idx} variants={itemAnim}>
                 <Card className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
@@ -104,9 +104,9 @@ export function History() {
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
           <Card className="p-16 text-center mt-12 border-dashed border-2">
             <History className="w-16 h-16 text-muted-foreground mx-auto mb-4 opacity-50" />
-            <h2 className="text-2xl font-display font-bold mb-2">No History Yet</h2>
+            <h2 className="text-2xl font-display font-bold mb-2">Sin Historial Aún</h2>
             <p className="text-muted-foreground max-w-md mx-auto">
-              Execute some SQL queries in the console and they will appear here, along with an activity chart.
+              Ejecuta algunas consultas SQL en la consola y aparecerán aquí, junto con un gráfico de actividad.
             </p>
           </Card>
         </motion.div>
